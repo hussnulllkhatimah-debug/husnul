@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayo Berangkat ke Sekolah!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coklat: {
+                            muda: '#D7B99E',
+                            utama: '#8B5A2B',
+                            tua: '#5C3A21',
+                            terang: '#F2E2D2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-coklat-terang min-h-screen flex flex-col items-center justify-center p-4 font-sans">
+    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center border-4 border-coklat-utama">
+        <!-- Stiker dan Ilustrasi -->
+        <div class="flex justify-center gap-4 mb-6">
+            <span class="text-6xl">🎒</span>
+            <span class="text-6xl">📚</span>
+            <span class="text-6xl">✏️</span>
+        </div>
+
+        <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-coklat-tua mb-4">
+            Ayo Berangkat ke Sekolah! 📖
+        </h1>
+
+        <p class="text-gray-700 mb-8 text-lg">
+            Sekolah adalah tempat kita menuntut ilmu, bertemu teman, dan mempersiapkan masa depan yang cerah. Apakah kamu siap berangkat hari ini?
+        </p>
+
+        <!-- Tempat Pesan -->
+        <div id="pesan" class="hidden mb-6 p-4 rounded-lg bg-coklat-muda text-coklat-tua font-semibold text-lg">
+            ✅ Bagus sekali! Dengan rajin pergi ke sekolah, kamu akan menambah banyak ilmu, ketrampilan, dan pengalaman berharga. Terus semangat ya! 🎓
+        </div>
+
+        <!-- Wadah Tombol -->
+        <div id="wadahTombol" class="relative h-40 flex items-center justify-center gap-6 flex-wrap">
+            <button 
+                onclick="pilihYa()"
+                class="bg-coklat-utama hover:bg-coklat-tua text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md text-lg">
+                Ya, Saya Siap!
+            </button>
+
+            <button 
+                id="tombolTidak"
+                onclick="pilihTidak()"
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-8 rounded-xl absolute shadow-md transition-all duration-200 text-lg">
+                Tidak Mau 😜
+            </button>
+        </div>
+    </div>
+
+    <footer class="mt-8 text-coklat-tua text-sm">
+        <p>✨ Belajar hari ini, sukses di masa depan ✨</p>
+    </footer>
+
+    <script>
+        let gerakTerus = false;
+
+        // Fungsi saat tombol YA ditekan
+        function pilihYa() {
+            // Tampilkan pesan positif
+            document.getElementById('pesan').classList.remove('hidden');
+            // Hentikan pergerakan tombol
+            gerakTerus = false;
+            // Sembunyikan tombol Tidak
+            document.getElementById('tombolTidak').style.display = 'none';
+            // Ubah tampilan wadah tombol
+            document.getElementById('wadahTombol').style.height = 'auto';
+        }
+
+        // Fungsi saat tombol TIDAK ditekan
+        function pilihTidak() {
+            gerakTerus = true;
+            gerakkanTombol();
+        }
+
+        // Fungsi menggerakkan tombol secara acak
+        function gerakkanTombol() {
+            if (!gerakTerus) return;
+
+            const tombol = document.getElementById('tombolTidak');
+            const wadah = document.getElementById('wadahTombol');
+
+            // Dapatkan ukuran wadah dan tombol
+            const lebarWadah = wadah.offsetWidth;
+            const tinggiWadah = wadah.offsetHeight;
+            const lebarTombol = tombol.offsetWidth;
+            const tinggiTombol = tombol.offsetHeight;
+
+            // Posisi acak agar tetap di dalam wadah
+            const posisiX = Math.floor(Math.random() * (lebarWadah - lebarTombol));
+            const posisiY = Math.floor(Math.random() * (tinggiWadah - tinggiTombol));
+
+            // Terapkan posisi baru
+            tombol.style.left = posisiX + 'px';
+            tombol.style.top = posisiY + 'px';
+
+            // Gerakkan lagi setiap 200ms
+            setTimeout(gerakkanTombol, 200);
+        }
+    </script>
+</body>
+</html>
